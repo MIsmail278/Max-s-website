@@ -235,6 +235,25 @@ Stroke width is set in `em` (`0.013em`) rather than a fixed px value so it
 scales proportionally between the mobile and desktop `--fs-giant` sizes
 instead of going either too heavy or too thin at one end.
 
+## Empty-state banner height
+
+`.banner`'s min-height (`clamp(20rem, 46vw, 34rem)`, up to 544px) is sized for
+a real photo — every other section that uses this pattern (hero, about,
+skating, wordband) has one, so the height reads as a deliberate hero moment
+rather than empty space. Expertise's banner doesn't have its image yet, so
+that height was being reserved for nothing: a title floating in ~650px of
+near-total black (544px banner + a 112px `.section--tight` top padding
+stacked right after it), which reads as a layout bug rather than a choice.
+
+Fixed with a `:has()` empty-state override rather than just picking a smaller
+static number: `.banner:not(:has(.media__img.is-loaded))` collapses the
+height to a modest `clamp(13rem, 20vw, 18rem)` only while there's truly no
+loaded image, and `#expertise:has(...)` similarly halves that trailing
+`.section--tight` padding. `main.js` only adds `.is-loaded` once an `<img>`
+actually decodes (`naturalWidth > 0`), so the moment `expertise-banner.jpg` is
+supplied, both rules stop matching and the full generous height returns on
+its own — no follow-up edit needed when the photo arrives.
+
 ## Timeline logos
 
 Each chip in the timeline rail has a logo slot (`logo-uiuc.png`,

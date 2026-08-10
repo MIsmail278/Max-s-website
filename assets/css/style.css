@@ -1231,6 +1231,27 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
+/* The full min-height above is sized for a real photo (see hero/about/
+   skating/wordband, all filled). Expertise's banner image hasn't been
+   supplied yet, so that height is currently reserved for nothing — a title
+   floating in ~650px of black, which reads as a layout bug rather than a
+   deliberate hero moment. Collapse it to a modest height until a real file
+   is loaded; main.js only adds .is-loaded once an <img> actually decodes
+   (naturalWidth > 0), so this reverts to the full height automatically the
+   moment expertise-banner.jpg exists — no need to remember to undo it. */
+.banner:not(:has(.media__img.is-loaded)) {
+  min-height: clamp(13rem, 20vw, 18rem);
+}
+
+/* Same reasoning, one level up: .section--tight's own 112px top padding
+   stacks directly onto the shrunk banner above. Halve it only in the same
+   imageless state so the card grid doesn't still trail a second, separate
+   gap behind the first fix. .section--tight is reused elsewhere (the Skating
+   half-section), so this is scoped to #expertise specifically. */
+#expertise:has(.banner:not(:has(.media__img.is-loaded))) .section--tight {
+  padding-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+}
+
 .banner__scrim {
   position: absolute;
   inset: 0;
