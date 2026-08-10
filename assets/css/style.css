@@ -554,21 +554,16 @@ h1, h2, h3, h4 {
     );
 }
 
-.media__ph-label {
-  font-family: var(--font-ui);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-
+/* Dev-facing scaffolding labels (which file goes here, what to shoot) — not
+   meant for a live page. Hidden rather than deleted: the markup and its
+   content are still useful reference while more assets are missing (see
+   README's asset table for the same info), and it's a one-line revert if a
+   future in-progress preview wants the hints visible again. With the text
+   gone, every unfilled slot is just the diagonal-hairline panel below, which
+   already matches the page's own texture motif — reads as quiet, not empty. */
+.media__ph-label,
 .media__ph-name {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--fg-faint);
-  max-width: 22ch;
+  display: none;
 }
 
 .media--paper { background-color: rgba(0, 0, 0, 0.055); }
@@ -941,6 +936,32 @@ h1, h2, h3, h4 {
   z-index: 2;
   background: none;
 }
+
+/* The circle is wider than a single glyph and shares the same center as the
+   W in the flow, so it fully engulfs the real W regardless of stacking order
+   — there's no "peeking tip" to reveal by flipping z-index alone. Solving it
+   with a second, hollow W instead: outline only, no fill, so the arc photo
+   reads straight through its counters rather than fighting a solid white
+   glyph for the brightest, busiest patch of the image. Centered with the
+   same trick as .wordband__media so it tracks the circle exactly at every
+   breakpoint without measuring the real W's flex position. */
+.wordband__w-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-giant);
+  line-height: 1;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 0.013em rgba(255, 255, 255, 0.55);
+  text-shadow: 0 0 0.05em rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
 .wordband__media::after { display: none; }
 .wordband__media .media__img {
   opacity: 0;
@@ -1233,6 +1254,12 @@ h1, h2, h3, h4 {
   color: var(--fg);
   letter-spacing: -0.015em;
 }
+
+/* Every other full-bleed photo section (hero, about, skating, wordband) turns
+   this off explicitly; the banner was the one left carrying the default 1px
+   .media::after frame, which reads as a stray hairline against the page's
+   own black rather than a deliberate border. */
+.banner .media::after { border: 0; }
 
 /* Keep the slot label out of the headline's way while art is pending. */
 .banner .media__ph {

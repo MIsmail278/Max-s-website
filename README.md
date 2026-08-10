@@ -16,19 +16,25 @@ content.md          the source copy this site was built from
 ## How images work
 
 Every image slot is a `<figure class="media">` containing an `<img>` plus a
-labelled placeholder. The placeholder is what you see now. The `<img>` reveals
-itself only once the file actually loads, so **you swap artwork by dropping a
-file into `assets/img/` with the right name — no markup changes needed.**
+placeholder. The `<img>` reveals itself only once the file actually loads, so
+**you swap artwork by dropping a file into `assets/img/` with the right name —
+no markup changes needed.**
 
-If a file is missing or fails to load, the labelled placeholder simply stays.
-Nothing breaks.
+If a file is missing or fails to load, the placeholder simply stays — a quiet
+dark panel carrying the page's own diagonal-hairline texture. Nothing breaks.
+It used to also print the expected filename and a shot description as text
+(`IMAGE / expertise-banner.jpg — wide shot: ...`); that was dev scaffolding
+and read as debug output on what's meant to be a live page, so as of August
+2026 it's hidden (`.media__ph-label, .media__ph-name { display: none; }` in
+`style.css`) — a one-line revert if you want the hints back mid-build. The
+same information lives in the table below regardless.
 
 ### Files to supply
 
 | Filename | Where it appears | Crop / ratio | Notes |
 |---|---|---|---|
 | `hero-portrait.jpg` | Hero, right half | 1400 × 1867 (3:4) | **Supplied.** Studio headshot on black, graded and recomposed — see below. Earlier LinkedIn-derived version archived as `hero-portrait-linkedin-cutout.jpg` (+ `hero-portrait-cutout.png` master with alpha). |
-| `journey.jpg` | "POWER" band | Square, 1:1 | Masked into a soft circle. A single clear subject (turbine, substation, GPU rack) reads best. |
+| `journey.jpg` | "POWER" band | 736 × 736 (1:1) | **Supplied.** An arc jumping between two cables, graded — see below. |
 | `about-portrait.jpg` | About, left half | 1400 × 1631 (~4:5) | **Supplied.** On-site solar farm shot, heavily graded — see below. |
 | `expertise-banner.jpg` | "Expertise" banner | Wide, ~21:9 | Sits behind the title under a dark scrim, so detail is secondary. |
 | `skating.jpg` | Skating feature, right panel | Portrait, ~4:5 | **Supplied.** Disney On Ice performance shot, graded and installed. |
@@ -169,6 +175,65 @@ Edge falloff is CSS, not baked: heaviest on the inner edge against the copy,
 lighter on the page edge, rolled off top and bottom. Like the skating photo,
 the source (680 × 792) is upscaled — here about 1.75× — so it is soft on
 retina if you look closely. A larger original would fix that.
+
+## The POWER band image
+
+This slot works differently from the other three: it's a CSS `mask-image`
+(`radial-gradient(closest-side, #000 52%, transparent 88%)`), not a hand-built
+gradient overlay. That mask does true alpha transparency — past 52% radius the
+photo fades out to reveal actual page content (including the diagonal
+hairline texture), not a flat colour match to black. So unlike the hero, about
+and skating photos, this one needed no manual edge treatment; the falloff is
+free.
+
+What it did need: the source carried a teal-cyan cast throughout (background
+sampled ~R1 G12 B17 up to ~R31 G46 B50 — blue and green consistently ahead of
+red), which sits opaque inside the mask's 52% inner radius and would have read
+as a cold disc against the page's neutral black and the site's warm terracotta
+accent. Fixed with a shadows/mids colour-balance push toward red and away from
+blue, *then* a black-point crush (order matters — doing it in the other
+sequence drove a reddish tint into the blacks instead of neutral, caught by
+sampling all four corners before settling on this order). Corners land within
+0–6 of true black now, effectively invisible against `--ink`.
+
+The subject needed no repositioning: its brightest-pixel centroid sits at 56%
+horizontal / 49% vertical of the original 2:3 frame, which is close enough to
+dead-center that a plain center-square crop keeps it centered with no
+manual offset.
+
+One deliberate non-fix: a faint dark green-teal glow remains immediately
+around the arc itself. That's the discharge's own light bleeding into the air
+around it, not a colour-cast leftover — stripping it out would flatten what
+should read as physically lit. It was kept because it's diegetic, and it
+stays contained near the center where the mask is fully opaque anyway.
+
+Note the arc's own palette — white-hot core, orange embers — sits close to the
+site's `--accent` (`#c15f3c`) without any push in that direction; that's the
+source image, not the grade.
+
+Same resolution caveat as the other three: native 736×736 against a slot that
+can render up to 34rem (544px) — comfortable at 1×, soft at full retina 2×.
+Matters less here than on the portraits, since an electric arc has no fine
+detail (hair, skin texture) for softness to be visible against.
+
+### Bringing the W back
+
+Dropping the arc photo into the circle fully hid the middle "W" of POWER: the
+circle (up to 544px) is far wider than a single glyph, and the flex row's
+`space-between` layout plus the stage's grid-centering put the W's visual
+center at exactly the same point as the circle's — so no z-index reordering
+could reveal a "peeking tip," the letter is simply engulfed on every side.
+
+Solved with a second, hollow W (`.wordband__w-ghost`) layered *above* the
+photo: outline only, no fill, so the arc reads straight through the letter's
+counters instead of a solid glyph fighting the image's brightest, busiest
+patch for attention. It's centered with the same `top: 50%; left: 50%;
+transform: translate(-50%, -50%)` trick as `.wordband__media`, so it tracks
+the circle exactly at every breakpoint without needing to measure where the
+real (now purely spacing-only, still invisible) W sits in the flex row.
+Stroke width is set in `em` (`0.013em`) rather than a fixed px value so it
+scales proportionally between the mobile and desktop `--fs-giant` sizes
+instead of going either too heavy or too thin at one end.
 
 ## Timeline logos
 
