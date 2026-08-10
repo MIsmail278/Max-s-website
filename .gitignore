@@ -1,0 +1,5 @@
+# Local Claude Code settings (machine-specific permissions, not shared)
+.claude/settings.local.json
+
+# Editor backups
+*.bak

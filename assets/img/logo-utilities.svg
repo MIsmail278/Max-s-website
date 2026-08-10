@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 60" role="img" aria-label="Utility industry">
+  <!-- Heavier than a typical line icon: it sits beside solid filled logotypes
+       and needs comparable optical weight at ~40px. -->
+  <g fill="none" stroke="#000000" stroke-width="4.4" stroke-linecap="square">
+    <!-- tapered uprights -->
+    <path d="M18 7 L9 53"/>
+    <path d="M30 7 L39 53"/>
+    <!-- crossarms, the wider one lower -->
+    <path d="M9 17 L39 17"/>
+    <path d="M5 29 L43 29"/>
+    <!-- single brace: anything finer disappears at chip size -->
+    <path d="M15 32 L33 48"/>
+    <path d="M33 32 L15 48"/>
+  </g>
+</svg>

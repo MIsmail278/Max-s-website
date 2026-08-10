@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Liu, Ph.D. — Power Systems &amp; AI Infrastructure</title>
+
+<meta name="description" content="Max Liu, Ph.D. — Member of Technical Staff at Anthropic, previously Principal Power Engineer at AWS. Power systems, data center energy, BESS and microgrids, and the token-per-watt efficiency of AI infrastructure.">
+<meta name="author" content="Max Liu">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://magicmaxliu.com/">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magicmaxliu.com/">
+<meta property="og:title" content="Max Liu, Ph.D. — Power Systems &amp; AI Infrastructure">
+<meta property="og:description" content="Making every watt count in the age of AI. Member of Technical Staff at Anthropic; formerly Principal Power Engineer at AWS.">
+<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+<!-- Flags scripting as available before first paint, so the reveal
+     animations never hide content when JS is off or fails to load. -->
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Max Liu",
+  "honorificSuffix": "Ph.D.",
+  "url": "https://magicmaxliu.com/",
+  "jobTitle": "Member of Technical Staff",
+  "worksFor": { "@type": "Organization", "name": "Anthropic" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+    { "@type": "CollegeOrUniversity", "name": "Missouri University of Science & Technology" }
+  ],
+  "knowsAbout": ["Power systems", "Data center energy", "Battery energy storage", "Microgrids", "AI infrastructure", "Optimization and machine learning"],
+  "sameAs": [
+    "https://www.linkedin.com/in/magicmaxliu",
+    "https://scholar.google.com/citations?user=G5sej34AAAAJ&hl=en"
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+<!-- ==========================================================================
+     HEADER
+     ========================================================================== -->
+<header class="header" id="header">
+  <div class="shell header__inner">
+    <a class="header__brand" href="#top" aria-label="Max Liu — back to top">
+      <span class="monogram" aria-hidden="true">M</span>
+      <span class="header__brand-name">Max Liu, Ph.D.</span>
+    </a>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer">Connect</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<!-- ==========================================================================
+     NAVIGATION OVERLAY
+     ========================================================================== -->
+<div class="nav" id="nav" aria-hidden="true">
+  <div class="nav__inner">
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item" style="--i:0"><a class="nav__link" href="#top"><span class="nav__link-index">01</span> Home</a></li>
+        <li class="nav__item" style="--i:1"><a class="nav__link" href="#about"><span class="nav__link-index">02</span> About</a></li>
+        <li class="nav__item" style="--i:2"><a class="nav__link" href="#experience"><span class="nav__link-index">03</span> Experience</a></li>
+        <li class="nav__item" style="--i:3"><a class="nav__link" href="#expertise"><span class="nav__link-index">04</span> Expertise</a></li>
+        <li class="nav__item" style="--i:4"><a class="nav__link" href="#research"><span class="nav__link-index">05</span> Research</a></li>
+        <li class="nav__item" style="--i:5"><a class="nav__link" href="#skating"><span class="nav__link-index">06</span> Skating</a></li>
+        <li class="nav__item" style="--i:6"><a class="nav__link" href="#contact"><span class="nav__link-index">07</span> Contact</a></li>
+      </ul>
+    </nav>
+
+    <aside class="nav__aside">
+      <figure class="media media--ratio-wide">
+        <img class="media__img" src="assets/img/nav-feature.jpg" alt="" loading="lazy" decoding="async">
+        <div class="media__ph">
+          <span class="media__ph-label">Image</span>
+          <span class="media__ph-name">nav-feature.jpg — data center / substation at night</span>
+        </div>
+      </figure>
+      <p class="statement" style="font-size:1.375rem; margin-top:1.5rem;">Making every watt count in the age of AI.</p>
+      <div class="nav__aside-meta">
+        <a class="link" href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="link" href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+
+<main id="main">
+
+<!-- ==========================================================================
+     HERO
+     ========================================================================== -->
+<section class="hero" id="top">
+  <div class="hero__copy">
+    <p class="eyebrow reveal">Member of Technical Staff &middot; Anthropic</p>
+
+    <h1 class="display-1 hero__title reveal" style="--delay:80ms">
+      <span class="line">Hi, I&rsquo;m</span>
+      <span class="line italic-accent">Max Liu.</span>
+    </h1>
+
+    <p class="lede hero__lede reveal" style="--delay:160ms">
+      I work at the junction of power systems and AI infrastructure, designing the energy
+      backbone of hyperscale computing: grid interconnects, battery storage, and the
+      token-per-watt efficiency of AI data centers. Currently at Anthropic; previously
+      eight years at AWS.
+    </p>
+
+    <dl class="hero__stats reveal" style="--delay:240ms">
+      <div class="hero__stat">
+        <dt class="visually-hidden">Years in power &amp; energy</dt>
+        <dd class="hero__stat-value">14+</dd>
+        <dd class="hero__stat-label">Years power &amp; energy</dd>
+      </div>
+      <div class="hero__stat">
+        <dt class="visually-hidden">Time at AWS</dt>
+        <dd class="hero__stat-value">8 yrs</dd>
+        <dd class="hero__stat-label">AWS &middot; Principal Engineer</dd>
+      </div>
+      <div class="hero__stat">
+        <dt class="visually-hidden">Doctorate</dt>
+        <dd class="hero__stat-value">Ph.D.</dd>
+        <dd class="hero__stat-label">Power &amp; energy &middot; UIUC</dd>
+      </div>
+      <div class="hero__stat">
+        <dt class="visually-hidden">Countries visited</dt>
+        <dd class="hero__stat-value">90+</dd>
+        <dd class="hero__stat-label">Countries explored</dd>
+      </div>
+    </dl>
+
+    <div class="btn-row hero__cta reveal" style="--delay:320ms">
+      <a class="btn btn--accent" href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer">
+        Connect on LinkedIn
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    </div>
+  </div>
+
+  <div class="hero__portrait">
+    <figure class="media media--fill">
+      <img class="media__img" src="assets/img/hero-portrait.jpg" alt="Max Liu, Ph.D."
+           width="1400" height="1867" fetchpriority="high" decoding="async">
+      <div class="media__ph">
+        <span class="media__ph-label">Image</span>
+        <span class="media__ph-name">hero-portrait.jpg — vertical portrait, dark background</span>
+      </div>
+    </figure>
+  </div>
+
+  <a class="hero__scroll meta" href="#mission">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    Scroll
+  </a>
+</section>
+
+
+<!-- ==========================================================================
+     MISSION
+     ========================================================================== -->
+<section class="section statement-band" id="mission">
+  <div class="shell">
+    <p class="eyebrow eyebrow--muted reveal">Mission</p>
+
+    <p class="statement reveal" style="--delay:80ms">
+      Making every watt count in the age of AI.
+    </p>
+
+    <p class="creed reveal" style="--delay:160ms">
+      I believe in AI, and in Anthropic&rsquo;s mission to build AI that is helpful,
+      honest, and harmless. After a career in power engineering, I want to help
+      build the infrastructure that enables what may be the most transformative
+      technology in human history.
+      <span class="creed__close">If I can make one lasting change in power
+      engineering, let it be this.</span>
+    </p>
+
+    <div class="statement-band__cta reveal" style="--delay:240ms">
+      <a class="btn btn--slate" href="#contact">Get in touch</a>
+      <span class="rule-vert" aria-hidden="true"></span>
+      <a class="btn btn--ghost" href="#research">Research</a>
+    </div>
+  </div>
+
+  <div class="statement-band__tail" aria-hidden="true"></div>
+</section>
+
+
+<!-- ==========================================================================
+     WORDMARK BAND — GRID → CLOUD → AI
+     ========================================================================== -->
+<section class="wordband" aria-labelledby="journey-title">
+  <p class="eyebrow eyebrow--muted shell reveal" style="margin-bottom:clamp(2rem,4vw,3.5rem)">The through-line</p>
+
+  <div class="wordband__stage">
+    <p class="wordband__word" aria-hidden="true">
+      <span>P</span><span>O</span><span>W</span><span>E</span><span>R</span>
+    </p>
+
+    <figure class="media wordband__media">
+      <img class="media__img" src="assets/img/journey.jpg" alt="" loading="lazy" decoding="async">
+      <div class="media__ph">
+        <span class="media__ph-label">Image</span>
+        <span class="media__ph-name">journey.jpg — square hero object (turbine, substation, or GPU rack)</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wordband__caption shell">
+    <h2 class="visually-hidden" id="journey-title">Career through-line: grid to cloud to AI</h2>
+    <ol class="journey reveal">
+      <li class="journey__step">Grid<span>Utilities</span></li>
+      <li class="journey__arrow" aria-hidden="true">&#10230;</li>
+      <li class="journey__step">Cloud<span>AWS &middot; 2019&ndash;26</span></li>
+      <li class="journey__arrow" aria-hidden="true">&#10230;</li>
+      <li class="journey__step">AI<span>Anthropic &middot; now</span></li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     ABOUT
+     ========================================================================== -->
+<section class="about section--ruled" id="about">
+  <div class="about__media">
+    <figure class="media media--fill">
+      <img class="media__img" src="assets/img/about-portrait.jpg"
+           alt="Max Liu on site at a utility-scale solar farm, reviewing notes beside a long row of photovoltaic panels."
+           loading="lazy" decoding="async" width="1400" height="1631">
+      <div class="media__ph">
+        <span class="media__ph-label">Image</span>
+        <span class="media__ph-name">about-portrait.jpg</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="about__body">
+    <p class="eyebrow reveal">About</p>
+    <h2 class="display-2 reveal" style="--delay:60ms; margin-top:1.25rem">
+      The <span class="italic-accent">short version</span>
+    </h2>
+
+    <div class="about__prose reveal" style="--delay:120ms">
+      <p>
+        I&rsquo;m a power engineer who ended up exactly where the industry was heading: the point
+        where electricity becomes intelligence. I earned my Ph.D. in Electrical and Computer
+        Engineering at the University of Illinois Urbana-Champaign, applying machine learning,
+        optimization, and control theory to power grids, and gained early industry experience
+        at two major utility companies along the way.
+      </p>
+
+      <p>
+        Over eight years at AWS I rose to Principal Power Engineer, building and leading the
+        cross-functional teams that model how data centers draw power at utility scale. That
+        work shaped capacity planning, energy procurement, battery storage architectures, and
+        sustainability engineering across a global fleet. In 2026 I joined Anthropic as a
+        Member of Technical Staff, where I focus on power and resource efficiency for AI data
+        centers: BESS, microgrids, and demand flexibility for next-generation AI
+        infrastructure, maximizing tokens per watt.
+      </p>
+
+      <p>
+        Off the clock, I&rsquo;m a PSA-rated figure skating coach and former professional performer
+        with Disney On Ice. The Venn diagram of hyperscale power engineers and professional
+        figure skaters is, as far as I can tell, just me. Same physics, colder lab. And yes,
+        I&rsquo;ve explored 90+ countries, many of them with skates in my luggage.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     EXPERIENCE — TIMELINE OF WORK
+     ========================================================================== -->
+<section class="section section--ruled" id="experience">
+  <div class="shell">
+    <div class="section-head section-head--center">
+      <p class="eyebrow eyebrow--muted reveal">Timeline of work</p>
+      <h2 class="display-2 reveal" style="--delay:60ms">Fourteen years, <span class="italic-accent">one thread</span></h2>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline__rail" role="tablist" aria-label="Career timeline">
+        <button class="timeline__chip timeline__chip--upright" role="tab" id="tab-utilities" aria-controls="panel-utilities" aria-selected="false" tabindex="-1" type="button">
+          <figure class="media">
+            <img class="media__img" src="assets/img/logo-utilities.svg" alt="" loading="lazy" decoding="async">
+            <div class="media__ph" style="padding:0.25rem">
+              <span class="timeline__chip-label">Utilities</span>
+            </div>
+          </figure>
+          <span class="visually-hidden">Utility industry experience</span>
+        </button>
+
+        <button class="timeline__chip" role="tab" id="tab-aws" aria-controls="panel-aws" aria-selected="false" tabindex="-1" type="button">
+          <figure class="media">
+            <img class="media__img" src="assets/img/logo-aws.png" alt="" loading="lazy" decoding="async">
+            <div class="media__ph" style="padding:0.25rem">
+              <span class="timeline__chip-label">AWS</span>
+            </div>
+          </figure>
+          <span class="visually-hidden">Amazon Web Services</span>
+        </button>
+
+        <button class="timeline__chip" role="tab" id="tab-anthropic" aria-controls="panel-anthropic" aria-selected="true" tabindex="0" type="button">
+          <figure class="media">
+            <img class="media__img" src="assets/img/logo-anthropic.svg" alt="" loading="lazy" decoding="async">
+            <div class="media__ph" style="padding:0.25rem">
+              <span class="timeline__chip-label">Anthropic</span>
+            </div>
+          </figure>
+          <span class="visually-hidden">Anthropic</span>
+        </button>
+      </div>
+
+      <div class="timeline__progress" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="timeline__panels">
+        <!-- Anthropic -->
+        <div class="timeline__panel" role="tabpanel" id="panel-anthropic" aria-labelledby="tab-anthropic" tabindex="0">
+          <figure class="media media--ratio-square">
+            <img class="media__img" src="assets/img/exp-anthropic.jpg" alt="" loading="lazy" decoding="async">
+            <div class="media__ph">
+              <span class="media__ph-label">Image</span>
+              <span class="media__ph-name">exp-anthropic.jpg</span>
+            </div>
+          </figure>
+          <div class="timeline__panel-body">
+            <p class="meta">Jun 2026 &ndash; Present</p>
+            <h3 class="display-3">Anthropic</h3>
+            <p class="timeline__role">Member of Technical Staff</p>
+            <ul class="timeline__points">
+              <li>Improving power and resource efficiency for AI data centers, pushing the frontier of token-per-watt performance.</li>
+              <li>Designing BESS, microgrid, and demand-flexibility systems to power next-generation AI infrastructure.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- AWS -->
+        <div class="timeline__panel" role="tabpanel" id="panel-aws" aria-labelledby="tab-aws" tabindex="0" hidden>
+          <figure class="media media--ratio-square">
+            <img class="media__img" src="assets/img/exp-aws.jpg" alt="" loading="lazy" decoding="async">
+            <div class="media__ph">
+              <span class="media__ph-label">Image</span>
+              <span class="media__ph-name">exp-aws.jpg</span>
+            </div>
+          </figure>
+          <div class="timeline__panel-body">
+            <p class="meta">2019 &ndash; 2026 &middot; Global</p>
+            <h3 class="display-3">Amazon Web Services</h3>
+            <p class="timeline__role">Principal Power Engineer</p>
+            <ul class="timeline__points">
+              <li>Built and led a cross-functional team developing the power models that translate IT compute demand into utility-level capacity planning, informing energy procurement, oversubscription targets, and use-it-or-lose-it evaluations across a global fleet.</li>
+              <li>Pioneered BESS and microgrid architectures for primary and backup power, drove sustainability engineering toward 100% renewable (2025) and zero-carbon (2040) goals, and led ML-based cooling optimization and the fleet-wide PUE model.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Utilities -->
+        <div class="timeline__panel" role="tabpanel" id="panel-utilities" aria-labelledby="tab-utilities" tabindex="0" hidden>
+          <figure class="media media--ratio-square">
+            <img class="media__img" src="assets/img/exp-utilities.jpg" alt="" loading="lazy" decoding="async">
+            <div class="media__ph">
+              <span class="media__ph-label">Image</span>
+              <span class="media__ph-name">exp-utilities.jpg</span>
+            </div>
+          </figure>
+          <div class="timeline__panel-body">
+            <p class="meta">Early career</p>
+            <h3 class="display-3">Utility industry</h3>
+            <p class="timeline__role">Power systems engineering</p>
+            <ul class="timeline__points">
+              <li>Early industry experience at two major utility companies, working on the transmission and distribution side of the grid.</li>
+              <li>The grounding that later made data center load look like just another interconnection problem &mdash; only faster, denser, and less patient.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     EXPERTISE
+     ========================================================================== -->
+<section id="expertise">
+  <div class="banner">
+    <figure class="media media--fill">
+      <img class="media__img" src="assets/img/expertise-banner.jpg" alt="" loading="lazy" decoding="async">
+      <div class="media__ph">
+        <span class="media__ph-label">Image</span>
+        <span class="media__ph-name">expertise-banner.jpg — wide shot: transmission lines, substation, or data hall</span>
+      </div>
+    </figure>
+    <div class="banner__scrim" aria-hidden="true"></div>
+    <div class="banner__inner">
+      <p class="eyebrow" style="margin-bottom:1.25rem">What I do</p>
+      <h2 class="banner__title">Expertise</h2>
+    </div>
+  </div>
+
+  <div class="shell section section--tight">
+    <div class="expertise__grid">
+      <article class="expertise__card reveal">
+        <span class="expertise__num">01</span>
+        <h3 class="display-4">Power systems &amp; grid</h3>
+        <p>Transmission and distribution, grid integration, and capacity expansion in power-constrained regions where every megawatt is negotiated.</p>
+        <ul class="tags"><li class="tag">Interconnection</li><li class="tag">Planning</li></ul>
+      </article>
+
+      <article class="expertise__card reveal" style="--delay:80ms">
+        <span class="expertise__num">02</span>
+        <h3 class="display-4">Data center energy</h3>
+        <p>Fleet-scale power modeling that connects IT compute demand to utility capacity: PUE, oversubscription, and load forecasting.</p>
+        <ul class="tags"><li class="tag">Capacity</li><li class="tag">PUE</li><li class="tag">Sustainability</li></ul>
+      </article>
+
+      <article class="expertise__card reveal" style="--delay:160ms">
+        <span class="expertise__num">03</span>
+        <h3 class="display-4">BESS &amp; microgrids</h3>
+        <p>Battery storage architectures that unlock stranded capacity, enable islanding, and extend to primary and backup generation.</p>
+        <ul class="tags"><li class="tag">Storage</li><li class="tag">DERs</li></ul>
+      </article>
+
+      <article class="expertise__card reveal" style="--delay:240ms">
+        <span class="expertise__num">04</span>
+        <h3 class="display-4">AI power smoothing</h3>
+        <p>Taming the megawatt-scale swings of synchronized AI training: buffering GPU load transients with storage and control so the grid never feels the spike.</p>
+        <ul class="tags"><li class="tag">Load transients</li><li class="tag">Grid stability</li><li class="tag">Demand flex</li></ul>
+      </article>
+
+      <article class="expertise__card reveal" style="--delay:320ms">
+        <span class="expertise__num">05</span>
+        <h3 class="display-4">Optimization &amp; ML</h3>
+        <p>Distributed optimization, decentralized control, and machine learning that earns its keep: real-time dispatch, cooling optimization, and predictive performance at fleet scale.</p>
+        <ul class="tags"><li class="tag">Control theory</li><li class="tag">Prediction</li><li class="tag">Dispatch</li></ul>
+      </article>
+
+      <article class="expertise__card reveal" style="--delay:400ms">
+        <span class="expertise__num">&mdash;</span>
+        <h3 class="display-4"><span class="italic-accent">Let&rsquo;s put it to work.</span></h3>
+        <p>AI infrastructure, energy systems, or research collaboration &mdash; the fastest way to reach me is LinkedIn.</p>
+        <a class="btn btn--accent btn--sm" style="align-self:flex-start; margin-top:auto" href="#contact">Start a conversation</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     RESEARCH & CREDENTIALS
+     ========================================================================== -->
+<section class="section section--ruled" id="research">
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow reveal">Research &amp; credentials</p>
+      <h2 class="display-2 reveal" style="--delay:60ms">The <span class="italic-accent">paper trail</span></h2>
+    </div>
+
+    <div class="research__lead">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--muted">Ph.D. dissertation</p>
+        <p class="meta" style="margin-top:1rem">University of Illinois Urbana-Champaign &middot; 2017</p>
+      </div>
+
+      <div class="reveal" style="--delay:80ms">
+        <p class="dissertation__title">
+          &ldquo;Decentralized Optimization Approach for Power Distribution Network and Microgrid Controls&rdquo;
+        </p>
+        <p>Power &amp; energy systems, advised by Prof.&nbsp;Hao Zhu.</p>
+        <p style="margin-top:1rem">
+          <a class="link" href="https://www.ideals.illinois.edu/items/105358" target="_blank" rel="noopener noreferrer">Read the full text on IDEALS</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Selected publications -->
+    <div class="pubs">
+      <p class="eyebrow eyebrow--muted reveal" style="margin-bottom:clamp(1.5rem,2.5vw,2.25rem)">Selected publications</p>
+
+      <article class="pub reveal">
+        <p class="pub__year">2018</p>
+        <div>
+          <h3 class="pub__title">Distributed Voltage Control in Distribution Networks: Online and Robust Implementations</h3>
+          <p class="pub__venue meta">IEEE Transactions on Smart Grid</p>
+          <p class="pub__links">
+            <a class="link" href="https://ieeexplore.ieee.org/document/7926415" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+          </p>
+        </div>
+        <p class="pub__cites">146+ citations</p>
+      </article>
+
+      <article class="pub reveal" style="--delay:80ms">
+        <p class="pub__year">2019</p>
+        <div>
+          <h3 class="pub__title">Hybrid Voltage Control in Distribution Networks Under Limited Communication Rates</h3>
+          <p class="pub__venue meta">IEEE Transactions on Smart Grid</p>
+          <p class="pub__links">
+            <a class="link" href="https://ieeexplore.ieee.org/document/8268542" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+            <a class="link" href="https://arxiv.org/abs/1707.07094" target="_blank" rel="noopener noreferrer">Free PDF (arXiv)</a>
+          </p>
+        </div>
+        <p class="pub__cites">60+ citations</p>
+      </article>
+
+      <p class="reveal" style="margin-top:clamp(1.75rem,3vw,2.5rem)">
+        <a class="btn btn--ghost" href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+          All publications on Google Scholar
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </p>
+    </div>
+
+    <div class="cols-2">
+      <!-- Honours -->
+      <div class="reveal">
+        <p class="eyebrow eyebrow--muted" style="margin-bottom:clamp(1.25rem,2vw,1.75rem)">Honors &amp; awards</p>
+        <ul class="awards">
+          <li><span class="awards__year">2018</span><span class="awards__name">Siebel Energy Institute Seed Grant</span></li>
+          <li><span class="awards__year">2017</span><span class="awards__name">Siebel Scholar &middot; Energy Science</span></li>
+          <li><span class="awards__year">2016</span><span class="awards__name">Best Paper &middot; North American Power Symposium</span></li>
+          <li><span class="awards__year">2015&ndash;16</span><span class="awards__name">Hong, McCully &amp; Allen Fellowship</span></li>
+          <li><span class="awards__year">2015</span><span class="awards__name">NSF EAPSI Fellowship</span></li>
+          <li><span class="awards__year">2012&ndash;17</span><span class="awards__name">Grainger Power Engineering Award &times;3</span></li>
+          <li><span class="awards__year">2011</span><span class="awards__name">NCEES Fundamentals of Engineering</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     SKATING
+     ========================================================================== -->
+<section id="skating">
+  <div class="feature">
+    <div class="feature__copy">
+      <p class="eyebrow reveal">Off the clock</p>
+      <h2 class="banner__title feature__title reveal" style="--delay:60ms">Skating</h2>
+      <p class="lede reveal" style="--delay:120ms">
+        Six years touring the world with Disney On Ice &mdash; and one blade still
+        in the rink ever since.
+      </p>
+      <p class="feature__caption meta reveal" style="--delay:180ms">
+        Disney On Ice &amp; professional productions &middot; 2004&ndash;2010
+      </p>
+    </div>
+
+    <div class="feature__media">
+      <figure class="media media--fill">
+        <img class="media__img" src="assets/img/skating.jpg"
+             alt="Max Liu performing on ice with Disney On Ice, kneeling in a partnered lift under blue stage lighting."
+             loading="lazy" decoding="async" width="1280" height="1502">
+        <div class="media__ph">
+          <span class="media__ph-label">Image</span>
+          <span class="media__ph-name">skating.jpg</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shell section section--tight">
+    <div class="prose reveal" style="max-width:46rem">
+      <p>
+        Before the doctorate, there was the ice. I spent six years (2004&ndash;2010) touring
+        internationally as an ensemble skater with Disney On Ice and professional production
+        companies, and I&rsquo;ve kept one blade in the rink ever since.
+      </p>
+      <p>
+        As a PSA-rated, U.S. Figure Skating credentialed coach, I served as head figure skating
+        instructor at the University of Illinois Ice Arena from 2014 to 2023, training a
+        competitive team of twelve and presenting seminars at skating camps in the USA, Taiwan,
+        and Japan. I&rsquo;ve coached athletes at the national and international level, including
+        U.S. champion and Olympic medalist Gracie Gold, and trained under master coaches Anita
+        Hartshorn and Audrey Weisiger.
+      </p>
+      <p>
+        My specialty is where my two lives meet: video analysis and the physics of jumps
+        (rotation, edge pressure, timing), plus on-ice pole-harness work to compress the
+        learning curve. Turns out control theory applies at &minus;4&nbsp;&deg;C too.
+      </p>
+    </div>
+
+    <div class="skating__grid">
+      <article class="skating__card reveal">
+        <p class="eyebrow eyebrow--muted">Coach</p>
+        <h3 class="display-4">Jump &amp; spin specialist</h3>
+        <p>PSA-rated, USFSA credentialed. National and international-level athletes.</p>
+      </article>
+
+      <article class="skating__card reveal" style="--delay:80ms">
+        <p class="eyebrow eyebrow--muted">Performer</p>
+        <h3 class="display-4">Disney On Ice alum</h3>
+        <p>Six years of international tours with professional productions.</p>
+      </article>
+
+      <article class="skating__card reveal" style="--delay:160ms">
+        <p class="eyebrow eyebrow--muted">Method</p>
+        <h3 class="display-4">Physics on ice</h3>
+        <p>Video analysis, biomechanics, and pole-harness training for faster progression.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     CONTACT
+     ========================================================================== -->
+<section class="contact" id="contact">
+  <div class="shell">
+    <div class="contact__top">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--paper">Contact</p>
+        <h2 class="display-2" style="margin-top:1.25rem">
+          Let&rsquo;s talk <span class="italic-accent">power.</span>
+        </h2>
+        <p class="lede" style="margin-top:1.75rem">
+          AI infrastructure, energy systems, research collaborations, or the mechanics of a
+          clean triple loop &mdash; my inbox doesn&rsquo;t discriminate. The fastest way to reach me
+          is LinkedIn.
+        </p>
+      </div>
+
+      <div class="contact__actions reveal" style="--delay:80ms">
+        <a class="btn btn--accent" href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer">
+          Connect on LinkedIn
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ink" href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </div>
+    </div>
+
+    <div class="contact__bottom">
+      <div>
+        <p class="contact__links">
+          <a href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://www.ideals.illinois.edu/items/105358" target="_blank" rel="noopener noreferrer">Dissertation</a>
+        </p>
+
+        <div class="social" style="margin-top:1.5rem">
+          <a href="https://www.linkedin.com/in/magicmaxliu" target="_blank" rel="noopener noreferrer" aria-label="Max Liu on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.24 8.25h4.5V24H.24zM8.98 8.25h4.31v2.15h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.5v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V24H8.98z"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?user=G5sej34AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Max Liu on Google Scholar">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 0 9l12 7 9.5-5.54V17H24V9zM5 14.5v3.2c0 2.1 3.1 4.3 7 4.3s7-2.2 7-4.3v-3.2l-7 4.1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <span class="monogram monogram--paper monogram--xl" aria-hidden="true">M</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p class="footer__tag">Max Liu &mdash; Power systems &middot; Data centers &middot; AI infrastructure</p>
+    <p class="footer__tag">&copy; 2026 Max Liu</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
